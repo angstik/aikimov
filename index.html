@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a19">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Aïkido">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>Aïkido</title>
+  <meta name="description" content="Analyse filaire et mécanique de techniques d'aïkido à partir d'une vidéo mono-caméra, 100 % navigateur.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.0.1/vision_bundle.mjs"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <img src="splash.svg" alt="">
+    <p class="splash-name">Aïkido</p>
+    <p class="splash-ver" id="splashVer"></p>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Aïkido</h1>
+      <button class="btn small version" id="versionBtn" title="Version et mises à jour">v</button>
+    </div>
+    <label class="btn primary file-btn mobile-only">
+      ● Filmer
+      <input type="file" id="captureInput" accept="video/*" capture="environment" hidden>
+    </label>
+    <label class="btn primary file-btn">
+      Ouvrir une vidéo…
+      <input type="file" id="fileInput" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv" hidden>
+    </label>
+    <button class="btn" id="ytBtn" title="Analyser une vidéo YouTube (ordinateur, Chrome ou Edge)" hidden>YouTube…</button>
+    <button class="btn" id="urlBtn" title="Ouvrir une vidéo par son adresse (lien direct)">URL…</button>
+    <button class="btn" id="libraryBtn">Bibliothèque</button>
+    <span class="spacer"></span>
+    <details class="menu">
+      <summary class="btn">Fichiers</summary>
+      <div class="menu-list">
+        <label class="btn file-btn">
+          Charger une analyse (.json)
+          <input type="file" id="jsonInput" accept="application/json,.json" hidden>
+        </label>
+        <button class="btn" id="exportJson" disabled>Export JSON</button>
+        <button class="btn" id="exportCsv" disabled>Export CSV</button>
+      </div>
+    </details>
+    <details class="menu">
+      <summary class="btn">Explorer</summary>
+      <div class="menu-list">
+        <a class="btn" href="explorer/">Maquettes de l'interface</a>
+        <a class="btn" href="explorer/bibliotheque.html">1. Bibliothèque</a>
+        <a class="btn" href="explorer/restitution.html">2. Restitution</a>
+        <a class="btn" href="explorer/analyse.html">3. Analyse</a>
+        <a class="btn" href="explorer/correction.html">4. Correction</a>
+      </div>
+    </details>
+    <button class="btn icon" id="settingsBtn" title="Réglages" aria-label="Réglages">⚙</button>
+    <button class="btn icon" id="themeBtn" title="Thème clair / sombre" aria-label="Basculer le thème">◐</button>
+  </header>
+  <div class="mobile-controls" id="mobileControls"></div>
+
+
+  <dialog id="versionDlg" class="library">
+    <div class="library-head">
+      <h2>Version et mises à jour</h2>
+      <button class="btn icon" id="versionClose" aria-label="Fermer">✕</button>
+    </div>
+    <p id="versionMsg" role="status"></p>
+    <ul id="changelog" class="changelog"></ul>
+    <div class="row"><button class="btn primary" id="updateBtn" hidden>Mettre à jour maintenant</button></div>
+  </dialog>
+
+  <dialog id="ytDlg" class="library">
+    <div class="library-head">
+      <h2>Analyser une vidéo YouTube</h2>
+      <button class="btn icon" id="ytClose" aria-label="Fermer">✕</button>
+    </div>
+    <form id="ytForm" class="yt-form" novalidate>
+      <label>Adresse de la vidéo <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+      <p class="field-error" id="ytError" role="alert"></p>
+      <label>Auteur ou chaîne (facultatif) <input type="text" id="ytAuthor" autocomplete="off"></label>
+      <label>Vitesse de lecture pendant l'analyse
+        <select id="ytRate">
+          <option value="0.25">×0,25 — le plus d'images analysées</option>
+          <option value="0.5" selected>×0,5 — recommandé</option>
+          <option value="1">×1 — plus rapide, moins d'images</option>
+        </select>
+      </label>
+      <label class="inline"><input type="checkbox" id="ytPermission"> C'est ma vidéo, ou son auteur m'a donné son accord</label>
+      <p class="muted small-note">La vidéo est lue dans le lecteur YouTube intégré. Pendant l'analyse, Aïkido capture uniquement la zone du lecteur dans cet onglet ; chaque image est analysée puis oubliée. Seuls les squelettes, l'adresse et les instants analysés sont conservés. Les conditions d'utilisation de YouTube et les droits de l'auteur s'appliquent.</p>
+      <p class="muted small-note">Ordinateur uniquement, avec Chrome ou Edge. Au moment d'analyser, choisissez « cet onglet » dans la fenêtre de partage, et ne changez pas d'onglet pendant la capture.</p>
+      <div class="row"><button class="btn primary" type="submit">Charger la vidéo</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDlg" class="library">
+    <div class="library-head">
+      <h2>Réglages</h2>
+      <button class="btn icon" id="settingsClose" aria-label="Fermer">✕</button>
+    </div>
+    <fieldset class="freq">
+      <legend>Fréquence d'analyse par défaut</legend>
+      <label><input type="radio" name="defFps" value="30"> 30 Hz <span class="muted">— usage courant, fichiers légers</span></label>
+      <label><input type="radio" name="defFps" value="60"> 60 Hz <span class="muted">— frappes et chutes mieux suivies</span></label>
+      <label><input type="radio" name="defFps" value="120"> 120 Hz <span class="muted">— vidéo filmée au ralenti (120 im/s ou plus)</span></label>
+    </fieldset>
+    <p class="muted small-note">La fréquence est enregistrée avec chaque analyse. Au-delà de la cadence réelle de la vidéo, les images supplémentaires répètent les mêmes poses : 120 Hz n'apporte rien sur une vidéo filmée à 30 ou 60 im/s.</p>
+    <p class="muted small-note">Aïkido, version <span id="settingsVersion"></span>.</p>
+  </dialog>
+
+  <dialog id="libraryDlg" class="library">
+    <div class="library-head">
+      <h2>Bibliothèque locale</h2>
+      <button class="btn icon" id="libraryClose" aria-label="Fermer">✕</button>
+    </div>
+    <p class="muted small-note" id="libraryInfo">Les vidéos et analyses restent dans ce navigateur, sur cet appareil.</p>
+    <label class="small-note keep"><input type="checkbox" id="autoKeep" checked> Ajouter automatiquement chaque vidéo ouverte</label>
+    <ul id="libraryList" class="library-list"></ul>
+  </dialog>
+
+  <main class="layout">
+    <!-- Vidéo + surcouche 2D -->
+    <section class="panel video-panel">
+      <div class="stage" id="stage">
+        <div class="drop-hint" id="dropHint">
+          <p><b>Déposez une vidéo ici</b> ou utilisez « Ouvrir une vidéo… »</p>
+          <p class="muted">Smartphone fixe, les deux pratiquants entiers dans le cadre. Rien n'est envoyé sur un serveur.</p>
+          <p class="muted mobile-only">Sur téléphone : « ● Filmer » ouvre la caméra, « Ouvrir une vidéo… » la galerie.</p>
+        </div>
+        <video id="video" playsinline muted preload="auto"></video>
+        <div id="ytBox" class="yt-box" hidden></div>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div class="transport" id="transport">
+        <button class="btn icon" id="prevBtn" title="Image précédente (←)" aria-label="Image précédente">⏮</button>
+        <button class="btn icon" id="playBtn" title="Lecture / pause (espace)" aria-label="Lecture">▶</button>
+        <button class="btn icon" id="nextBtn" title="Image suivante (→)" aria-label="Image suivante">⏭</button>
+        <span class="seekwrap"><input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="Position"><span id="cutMarks" class="cut-marks" aria-hidden="true"></span></span>
+        <span class="time" id="timeLabel">0.00 / 0.00 s</span>
+        <select id="rate" title="Vitesse de lecture" aria-label="Vitesse de lecture">
+          <option value="0.1">×0.1</option>
+          <option value="0.25">×0.25</option>
+          <option value="0.5">×0.5</option>
+          <option value="1" selected>×1</option>
+        </select>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="showSkel" checked> Filaire</label>
+        <label><input type="checkbox" id="showCom" checked> CoM + fil à plomb</label>
+        <label><input type="checkbox" id="showRaw"> Détections brutes</label>
+        <label><input type="checkbox" id="dimVideo"> Assombrir la vidéo</label>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Sections">
+      <button class="tab active" data-tab="view3d-panel">3D</button>
+      <button class="tab" data-tab="charts-panel">Courbes</button>
+      <button class="tab" data-tab="controls-panel">Réglages</button>
+    </nav>
+
+    <!-- Vue 3D -->
+    <section class="panel view3d-panel tab-panel active">
+      <div class="view3d" id="view3d"></div>
+      <div class="views">
+        <span class="muted">Vue :</span>
+        <button class="btn small" data-view="camera">Smartphone</button>
+        <button class="btn small" data-view="front">Face</button>
+        <button class="btn small" data-view="left">Profil G</button>
+        <button class="btn small" data-view="right">Profil D</button>
+        <button class="btn small" data-view="back">Dos</button>
+        <button class="btn small" data-view="top">Dessus</button>
+        <button class="btn small" data-view="iso">3/4</button>
+        <label class="follow"><input type="checkbox" id="follow" checked> Suivre</label>
+      </div>
+      <div class="views">
+        <span class="muted">Rendu :</span>
+        <span class="seg" role="radiogroup" aria-label="Rendu 3D">
+          <button class="btn small" data-skin="filaire">Filaire</button>
+          <button class="btn small" data-skin="cylindres">Cylindres</button>
+          <button class="btn small" data-skin="keikogi">Keikogi</button>
+          <button class="btn small" data-skin="hakama">Hakama</button>
+        </span>
+      </div>
+      <div class="phases" id="phaseBar" hidden></div>
+      <ul class="checks" id="checksList" hidden></ul>
+      <div class="grips" id="gripsBox" hidden>
+        <span class="muted">Saisies :</span>
+        <span id="gripsList"></span>
+      </div>
+      <p class="muted small-note" id="groundInfo">Traits pleins = côté gauche du pratiquant, clairs = côté droit (ceinture à sa couleur en keikogi et hakama). Anneau au sol = CoM extrapolé (XCoM). Boule jaune = point saisi.</p>
+    </section>
+
+    <!-- Réglages -->
+    <section class="panel controls-panel tab-panel">
+      <h2>1. Extraction</h2>
+      <div class="grid2">
+        <label>Début (s) <input type="number" id="tStart" step="0.01" min="0" value="0"></label>
+        <label>Fin (s) <input type="number" id="tEnd" step="0.01" min="0" value="0"></label>
+        <button class="btn small" id="setStart">⇤ ici</button>
+        <button class="btn small" id="setEnd">ici ⇥</button>
+      </div>
+      <div class="row">
+        <button class="btn small" id="shotsBtn" disabled title="Repère les changements de plan de la vidéo">Détecter les plans</button>
+        <span class="muted small-note" id="videoFpsInfo"></span>
+        <span class="muted small-note" id="videoSrcInfo"></span>
+      </div>
+      <div class="shots" id="shotsBar" hidden></div>
+      <div class="grid2">
+        <label>Fréquence d'analyse
+          <select id="fps">
+            <option value="30">30 Hz</option>
+            <option value="60">60 Hz</option>
+            <option value="120">120 Hz (ralenti)</option>
+          </select>
+        </label>
+        <label>Modèle
+          <select id="model">
+            <option value="lite">lite (rapide)</option>
+            <option value="full" selected>full</option>
+            <option value="heavy">heavy (précis, lent)</option>
+          </select>
+        </label>
+        <label>Confiance détection <input type="number" id="minDet" min="0.1" max="0.9" step="0.05" value="0.4"></label>
+        <label>Confiance présence <input type="number" id="minPres" min="0.1" max="0.9" step="0.05" value="0.4"></label>
+        <label class="check"><input type="checkbox" id="redetect" checked> Reprise des pratiquants perdus au contact</label>
+        <label class="check"><input type="checkbox" id="checkShots" checked> Vérifier les plans avant l'analyse</label>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="analyzeBtn" disabled>Analyser</button>
+        <button class="btn" id="cancelBtn" hidden>Annuler</button>
+      </div>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <p class="status" id="status" role="status">Aucune vidéo chargée.</p>
+
+      <h2>2. Pratiquants et technique</h2>
+      <div class="row roles">
+        <span class="muted">Au départ, de gauche à droite :</span>
+        <span class="seg" role="radiogroup" aria-label="Rôles">
+          <button class="btn small" type="button" data-roles="tori">Tori – Uke</button>
+          <button class="btn small" type="button" data-roles="uke">Uke – Tori</button>
+        </span>
+        <input type="hidden" id="roleLeft" value="tori">
+      </div>
+      <div class="grid2">
+        <label>Position <select id="position"></select></label>
+        <label>Attaque <select id="attack"></select></label>
+        <label>Technique <select id="technique"></select></label>
+        <label>Forme <select id="form"></select></label>
+      </div>
+      <p class="muted small-note" id="catalogNote">Connaître l'attaque et la technique permet de contrôler les rôles, la première saisie et les saisies de la technique, de découper le déroulé, et, en ura ou pour shihō nage et irimi nage, de combler une occultation d'uke en suivant sa rotation autour de tori. Descriptions à valider.</p>
+      <div class="grid2">
+        <label><span><i class="swatch a"></i> Personne A</span><input type="text" id="nameA" value="Tori"></label>
+        <label><span><i class="swatch b"></i> Personne B</span><input type="text" id="nameB" value="Uke"></label>
+        <label>Modèle segmentaire A
+          <select id="sexA"><option value="H" selected>Homme</option><option value="F">Femme</option></select>
+        </label>
+        <label>Modèle segmentaire B
+          <select id="sexB"><option value="H" selected>Homme</option><option value="F">Femme</option></select>
+        </label>
+      </div>
+      <p class="muted small-note">Masses et centres de masse des segments selon de Leva (1996), tables homme et femme.</p>
+      <div class="row">
+        <button class="btn small" id="swapBtn" disabled title="Échange les identités A/B à partir de l'image courante">Inverser A ↔ B à partir d'ici</button>
+      </div>
+      <div id="idRisks" class="risks" hidden></div>
+
+      <h2>3. Reconstruction</h2>
+      <div class="grid2">
+        <label>Champ horizontal caméra (°) <span class="inline"><input type="number" id="hfov" min="15" max="120" step="1" value="66"><button class="btn small" id="hfovEst" disabled title="Estime le champ à partir des pratiquants et du sol">Estimer</button></span></label>
+        <label>Lissage σ (images) <input type="number" id="sigma" min="0" max="8" step="0.5" value="1.5"></label>
+        <label>Sol
+          <select id="ground">
+            <option value="auto" selected>ajusté sur les appuis</option>
+            <option value="camera">téléphone horizontal</option>
+          </select>
+        </label>
+        <label>Tolérance contact pied (m) <input type="number" id="contactTol" min="0.01" max="0.3" step="0.01" value="0.10"></label>
+        <label>Trou max. comblé (s) <input type="number" id="maxGapS" min="0" max="5" step="0.1" value="2"></label>
+        <label class="check"><input type="checkbox" id="solver" checked> Solveur contraint</label>
+      </div>
+      <p class="muted small-note" id="hfovInfo">Champ horizontal : valeur saisie. « Estimer » le calcule quand la caméra est assez inclinée vers le sol.</p>
+      <p class="muted small-note" id="solverInfo">Le solveur fixe la longueur des os, interdit l'interpénétration des corps et redresse les membres inversés.</p>
+      <p class="muted small-note">Les réglages 2 et 3 se recalculent instantanément, sans ré-extraction.</p>
+    </section>
+
+    <!-- Graphiques -->
+    <section class="panel charts-panel tab-panel">
+      <div class="charts-head">
+        <h2>Indicateurs</h2>
+        <details class="metric-picker">
+          <summary class="btn small">Choisir…</summary>
+          <div id="metricList" class="metric-list"></div>
+        </details>
+        <div class="legend">
+          <span><i class="swatch a"></i><span id="legendA">Tori</span></span>
+          <span><i class="swatch b"></i><span id="legendB">Uke</span></span>
+          <span><i class="swatch pair"></i>Couple</span>
+        </div>
+      </div>
+      <div id="charts" class="charts"></div>
+      <details class="values">
+        <summary>Valeurs à l'instant courant (tableau)</summary>
+        <table id="valuesTable"></table>
+      </details>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

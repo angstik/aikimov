@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer — Bibliothèque</title>
+<link rel="stylesheet" href="explorer.css">
+<style>
+  .thumb { width: 96px; height: 54px; border-radius: 6px; flex: none; overflow: hidden; }
+  .vid { display: flex; gap: 10px; }
+  .moment { display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--border); font-size: 12px; }
+  .moment .r { font-variant-numeric: tabular-nums; color: var(--text-2); }
+  .mini { height: 6px; background: var(--surface-2); border-radius: 3px; position: relative; margin-top: 6px; }
+  .mini i { position: absolute; top: 0; height: 6px; border-radius: 3px; background: var(--accent); opacity: .7; }
+  .filters { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .det { display: grid; grid-template-columns: 340px 1fr; height: 100%; }
+  .det > div { overflow: auto; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>1. Bibliothèque</h1><a href="index.html">← Explorer</a></header>
+  <p class="lead">Une <b>vidéo</b> (fichier local, ou origine YouTube lue dans ses métadonnées MP4 « comment » / « description ») porte
+    plusieurs <b>moments</b> analysés (plage, attaque, technique, état). Ouvrir une vidéo déjà connue retrouve ses moments
+    (reconnaissance par l'adresse d'origine, sinon par nom, taille et durée). Ouvrir un moment sans la vidéo affiche la 3D,
+    les courbes et le lien d'origine ; la vidéo peut être rattachée plus tard.</p>
+
+  <div class="variants">
+    <div class="variant">
+      <h2>Variante A — par vidéo (téléphone)</h2>
+      <div class="phone">
+        <div class="appbar"><b>Aïkido</b><span class="sp"></span><span class="btn primary">+ Vidéo</span></div>
+        <div class="tabs"><span class="on">Vidéos</span><span>Moments</span><span>Références</span></div>
+        <div class="scroll pad">
+          <div class="card">
+            <div class="vid"><div class="thumb" id="t1"></div>
+              <div><b>i6jLritlzww.mp4</b><div class="muted small">YouTube i6jLritlzww · 1 min 36 · 25 im/s</div><div class="small">Vidéo présente sur l'appareil</div></div></div>
+            <div class="mini"><i style="left:12%;width:6%"></i><i style="left:40%;width:8%;background:var(--ok)"></i><i style="left:63%;width:5%"></i></div>
+            <div class="moment"><span class="r">12,0–18,0 s</span><span>Shōmen uchi · ikkyō ura<br><span class="chip ref">référence</span></span><span class="btn">▶</span></div>
+            <div class="moment"><span class="r">38,4–44,0 s</span><span>Shōmen uchi · ikkyō omote<br><span class="chip warn">2 alertes</span></span><span class="btn">▶</span></div>
+            <div class="moment"><span class="r">61,0–66,5 s</span><span>Non précisé<br><span class="chip">brouillon</span></span><span class="btn">▶</span></div>
+            <div class="row" style="margin-top:6px"><span class="btn">+ Nouveau moment</span><span class="btn">Plans…</span></div>
+          </div>
+          <div class="card">
+            <div class="vid"><div class="thumb" id="t2"></div>
+              <div><b>SVdY3AwlH_w.mp4</b><div class="muted small">YouTube SVdY3AwlH_w · 2 min · 24 im/s</div><div class="small" style="color:var(--warn)">Vidéo absente : <u>ouvrir le fichier</u> · <u>voir sur YouTube</u></div></div></div>
+            <div class="moment"><span class="r">70,0–74,2 s</span><span>Katate dori · kote gaeshi<br><span class="chip">corrigé</span></span><span class="btn">▶</span></div>
+          </div>
+        </div>
+        <div class="bottomnav"><span class="on"><i>▤</i>Bibliothèque</span><span><i>◉</i>Restitution</span><span><i>⚙</i>Analyse</span><span><i>✎</i>Correction</span></div>
+      </div>
+      <p class="note">La vidéo est l'unité de rangement ; la barre sous la vignette montre où sont les moments dans la vidéo.
+        « + Nouveau moment » ouvre l'Analyse sur cette vidéo. Une vidéo absente reste listée grâce à ses moments.</p>
+    </div>
+
+    <div class="variant">
+      <h2>Variante B — par moment (téléphone)</h2>
+      <div class="phone">
+        <div class="appbar"><b>Aïkido</b><span class="sp"></span><span class="btn">🔍</span><span class="btn primary">+</span></div>
+        <div class="filters" data-group="f"><span class="chip on">Tous</span><span class="chip">Shōmen uchi</span><span class="chip">Katate dori</span><span class="chip">Ikkyō</span><span class="chip">Références</span><span class="chip">À corriger</span></div>
+        <div class="scroll pad">
+          <div class="card"><div class="row"><div class="thumb" id="t3"></div><div><b>Shōmen uchi · ikkyō ura</b><div class="muted small">i6jLritlzww · 12,0–18,0 s · 25 Hz</div><span class="chip ref">référence</span><span class="chip grip">2 saisies</span></div></div></div>
+          <div class="card"><div class="row"><div class="thumb" id="t4"></div><div><b>Shōmen uchi · ikkyō omote</b><div class="muted small">i6jLritlzww · 38,4–44,0 s</div><span class="chip warn">2 alertes</span></div></div></div>
+          <div class="card"><div class="row"><div class="thumb" id="t5"></div><div><b>Katate dori · kote gaeshi</b><div class="muted small">SVdY3AwlH_w · 70,0–74,2 s · <span style="color:var(--warn)">vidéo absente</span></div><span class="chip">corrigé</span></div></div></div>
+        </div>
+        <div class="bottomnav"><span class="on"><i>▤</i>Bibliothèque</span><span><i>◉</i>Restitution</span><span><i>⚙</i>Analyse</span><span><i>✎</i>Correction</span></div>
+      </div>
+      <p class="note">Le moment est l'unité ; filtres par attaque, technique, état. Plus direct pour comparer des techniques,
+        moins pour retrouver « tout ce qu'on a fait sur cette vidéo ». Les deux vues peuvent coexister (onglets de la variante A).</p>
+    </div>
+
+    <div class="variant">
+      <h2>Ordinateur — liste et détail</h2>
+      <div class="scaled"><div class="desktop">
+        <div class="appbar"><b>Aïkido</b><span class="modes"><span class="on">Bibliothèque</span><span>Restitution</span><span>Analyse</span><span>Correction</span></span><span class="sp"></span><span class="btn primary">+ Ouvrir une vidéo</span></div>
+        <div class="det">
+          <div class="pad" style="border-right:1px solid var(--border)">
+            <div class="card" style="border-color:var(--accent)"><b>i6jLritlzww.mp4</b><div class="muted small">YouTube · 3 moments</div></div>
+            <div class="card"><b>SVdY3AwlH_w.mp4</b><div class="muted small">YouTube · 1 moment · vidéo absente</div></div>
+            <div class="card"><b>cours-2026-12-14.mov</b><div class="muted small">filmé · 5 moments</div></div>
+          </div>
+          <div class="pad">
+            <div class="row" style="align-items:flex-start"><div id="t6" style="width:420px;height:236px;border-radius:8px;overflow:hidden"></div>
+              <div style="font-size:13px;line-height:1.6"><b>i6jLritlzww.mp4</b><br>Origine : <a href="#">youtube.com/watch?v=i6jLritlzww</a><br>1 min 36 s · 1920×1080 · 25 im/s<br>Plans : 7 · coupures repérées<br><span class="btn primary">+ Nouveau moment</span></div></div>
+            <div id="tl0" style="margin:14px 0 6px"></div>
+            <div class="card"><div class="moment" style="border:0"><span class="r">12,0–18,0 s</span><span>Shōmen uchi · ikkyō ura · <span class="chip ref">référence</span> <span class="chip grip">poignet + coude</span></span><span class="row"><span class="btn">Restitution</span><span class="btn">Corriger</span></span></div>
+              <div class="moment"><span class="r">38,4–44,0 s</span><span>Shōmen uchi · ikkyō omote · <span class="chip warn">2 alertes</span></span><span class="row"><span class="btn">Restitution</span><span class="btn">Corriger</span></span></div>
+              <div class="moment"><span class="r">61,0–66,5 s</span><span>Non précisé · <span class="chip">brouillon</span></span><span class="row"><span class="btn">Restitution</span><span class="btn">Analyser</span></span></div></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">À gauche les vidéos, à droite la vidéo choisie avec ses moments placés sur sa durée.</p>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { videoScene, timeline } from './explorer.js';
+for (const [id, a, b] of [['t1', 'strike', 'stand'], ['t2', 'stand', 'stand'], ['t3', 'strike', 'stand'], ['t4', 'kneel', 'prone'], ['t5', 'stand', 'stand'], ['t6', 'strike', 'stand']]) {
+  videoScene(document.getElementById(id), { a, b, wires: false, w: 192, h: 108 });
+}
+timeline(document.getElementById('tl0'), { phases: [[0.12, 0.18, 'technique', ''], [0.4, 0.46, 'zanshin', ''], [0.63, 0.69, 'approche', '']], marks: [], cur: 0.15 });
+</script>
+</body>
+</html>

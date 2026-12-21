@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer — Restitution</title>
+<link rel="stylesheet" href="explorer.css">
+<style>
+  .pip { position: absolute; right: 8px; top: 8px; width: 120px; height: 68px; border-radius: 6px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 2px 6px #0005; }
+  .floatbar { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; }
+  .floatbar .chip { background: #fffc; }
+  .info { padding: 8px 10px; background: var(--surface); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>2. Restitution</h1><a href="index.html">← Explorer</a></header>
+  <p class="lead">On ne règle rien : on regarde. La 3D prend la place, la vidéo passe en vignette (touchez pour inverser),
+    la frise du déroulé sert de barre de lecture (phases colorées, traits jaunes = saisies). Le rendu se choisit d'un geste.</p>
+  <div class="variants">
+    <div class="variant">
+      <h2>Téléphone — 3D plein écran, vidéo en vignette</h2>
+      <div class="phone">
+        <div class="appbar"><span>‹</span><b style="font-size:13px">Shōmen uchi · ikkyō ura</b><span class="sp"></span><span class="chip ref">réf.</span></div>
+        <div class="view3d" style="flex:1"><div id="m3d" style="position:absolute;inset:0"></div><span class="label">3D · suivre</span>
+          <div class="pip" id="mpip"></div>
+          <div class="floatbar" data-group="r"><span class="chip">Filaire</span><span class="chip on">Cylindres</span><span class="chip">Keikogi</span><span class="chip">Hakama</span></div>
+        </div>
+        <div class="info"><b>Technique</b> · 13,4 s — <span class="chip grip">Tori main D → poignet D d'uke</span><span class="chip grip">main G → coude D</span></div>
+        <div class="pad" style="background:var(--surface);padding-top:0"><div id="mtl"></div></div>
+        <div class="transport"><span class="k">⏮</span><span class="k">◀︎</span><span class="k big">▶</span><span class="k">▶︎</span><span class="k">×½</span><span class="t">13,40 s</span></div>
+        <div class="bottomnav"><span><i>▤</i>Bibliothèque</span><span class="on"><i>◉</i>Restitution</span><span><i>⚙</i>Analyse</span><span><i>✎</i>Correction</span></div>
+      </div>
+      <p class="note">Vues prédéfinies par glissement à deux doigts (face, profil, dessus) ; la vignette vidéo est absente si la vidéo
+        n'est pas sur l'appareil. Les courbes sont dans une feuille qu'on remonte depuis le bas.</p>
+    </div>
+
+    <div class="variant">
+      <h2>Téléphone — variante vidéo + 3D empilées</h2>
+      <div class="phone">
+        <div class="appbar"><span>‹</span><b style="font-size:13px">Shōmen uchi · ikkyō ura</b><span class="sp"></span></div>
+        <div class="stage" style="height:230px" id="v2"></div>
+        <div class="view3d" style="flex:1"><div id="v3" style="position:absolute;inset:0"></div><span class="label">3D</span></div>
+        <div class="pad" style="background:var(--surface);padding-bottom:0"><div id="v2tl"></div></div>
+        <div class="transport"><span class="k">⏮</span><span class="k">◀︎</span><span class="k big">▶</span><span class="k">▶︎</span><span class="k">×½</span><span class="t">13,40 s</span></div>
+        <div class="bottomnav"><span><i>▤</i>Bibliothèque</span><span class="on"><i>◉</i>Restitution</span><span><i>⚙</i>Analyse</span><span><i>✎</i>Correction</span></div>
+      </div>
+      <p class="note">Plus fidèle à la vidéo, 3D plus petite. Même disposition que la Correction : on passe de l'une à l'autre sans se perdre.</p>
+    </div>
+
+    <div class="variant">
+      <h2>Ordinateur — côte à côte, courbes dessous</h2>
+      <div class="scaled"><div class="desktop">
+        <div class="appbar"><b>Aïkido</b><span class="modes"><span>Bibliothèque</span><span class="on">Restitution</span><span>Analyse</span><span>Correction</span></span><span class="sp"></span><span class="muted">Shōmen uchi · ikkyō ura · 12,0–18,0 s</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;height:430px">
+          <div class="stage" id="d1" style="border-radius:8px"></div>
+          <div class="view3d" style="border-radius:8px"><div id="d2" style="position:absolute;inset:0"></div><span class="label">3D · Cylindres ▾ · Vue 3/4 ▾</span></div>
+        </div>
+        <div class="pad" style="padding-top:0"><div id="dtl"></div>
+          <div class="transport" style="border:0;justify-content:flex-start"><span class="k">⏮</span><span class="k">◀︎</span><span class="k big">▶</span><span class="k">▶︎</span><span class="t">13,40 s</span><span class="chip grip">Tori main D → poignet D</span><span class="chip grip">main G → coude D</span><span class="chip ok">Ikkyō conforme</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <div class="card" style="height:110px"><h3>Hauteur du CoM</h3><svg viewBox="0 0 300 70" width="100%"><path d="M0 15 L120 16 L160 30 L200 60 L300 62" stroke="#eb6834" fill="none" stroke-width="2"/><path d="M0 14 L150 15 L200 35 L300 40" stroke="#2a78d6" fill="none" stroke-width="2"/></svg></div>
+            <div class="card" style="height:110px"><h3>Distance entre CoM</h3><svg viewBox="0 0 300 70" width="100%"><path d="M0 60 L80 20 L200 25 L300 35" stroke="#1baf7a" fill="none" stroke-width="2"/></svg></div>
+            <div class="card" style="height:110px"><h3>Inclinaison du tronc</h3><svg viewBox="0 0 300 70" width="100%"><path d="M0 60 L150 55 L200 15 L300 12" stroke="#eb6834" fill="none" stroke-width="2"/></svg></div>
+          </div></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { videoScene, scene3d, timeline } from './explorer.js';
+const $ = (id) => document.getElementById(id);
+const marks = [[0.08, '#f2c200'], [0.2, '#f2c200'], [0.66, '#f2c200']];
+scene3d($('m3d'), { a: 'strike', b: 'stand', w: 370, h: 470, grip: [0.55, 0.32] });
+videoScene($('mpip'), { wires: true, w: 240, h: 136 });
+timeline($('mtl'), { marks, cur: 0.24 });
+videoScene($('v2'), { w: 370, h: 230 });
+scene3d($('v3'), { w: 370, h: 300 });
+timeline($('v2tl'), { marks, cur: 0.24 });
+videoScene($('d1'), { w: 620, h: 430 });
+scene3d($('d2'), { w: 620, h: 430, grip: [0.55, 0.32] });
+timeline($('dtl'), { marks, cur: 0.24 });
+</script>
+</body>
+</html>

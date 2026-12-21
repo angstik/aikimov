@@ -1,0 +1,116 @@
+{
+  "version": "1.7.1",
+  "history": [
+    {
+      "version": "1.7.1",
+      "date": "2026-12-21",
+      "items": [
+        "Menu « Explorer » : maquettes de la future organisation (bibliothèque par vidéo et par moment, restitution, analyse en onglets, correction avec scénarios et consignes), en version téléphone et ordinateur.",
+        "L'adresse d'origine d'une vidéo (champs « comment » et « description » du MP4, par exemple le lien YouTube) est lue à l'ouverture, affichée et enregistrée avec l'analyse."
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-21",
+      "items": [
+        "Rôles : bascule « Tori – Uke » ou « Uke – Tori » selon qui est à gauche au départ ; les noms suivent.",
+        "Choix de la position, de l'attaque, de la technique et de la forme (catalogue Aikikai, descriptions à valider).",
+        "Déroulé découpé automatiquement (approche, contact et technique, projection ou immobilisation, relevé), cliquable sous la vue 3D.",
+        "Contrôles : uke est-il bien celui qui descend, la première saisie correspond-elle à l'attaque, les saisies de tori à la technique, uke finit-il face au sol pour une immobilisation ? Bouton pour inverser les rôles si besoin.",
+        "En ura, en shihō nage et en irimi nage, une occultation d'uke est comblée en suivant sa rotation autour de tori."
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-21",
+      "items": [
+        "Quatre rendus 3D au choix sous la vue : filaire, cylindres, keikogi (ceinture à la couleur du pratiquant) et hakama (plis, koshi-ita). Le choix est mémorisé ; mains et pieds orientés.",
+        "Saisies détectées automatiquement (poignet, avant-bras, coude, bras, épaule, revers, nuque, tête, hanche) : liste cliquable sous la vue 3D, boule jaune au point saisi en 3D, anneau jaune autour de la main sur la vidéo.",
+        "Vue 3D un peu plus rapprochée par défaut."
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-20",
+      "items": [
+        "Pratiquant au sol : la reprise essaie aussi des recadrages tournés de ±90°, et cherche le partenaire de part et d'autre du seul pratiquant visible, même s'il n'a jamais été détecté.",
+        "Identités plus stables au contact : l'orientation du tronc (debout ou au sol) entre dans l'attribution A/B, et la prédiction de position ne dérive plus pendant une longue absence.",
+        "Occultations à vérifier : une alerte liste les passages où un pratiquant a été perdu au contact de l'autre, avec des boutons pour aller voir les images suspectes.",
+        "Trous comblés par une courbe qui conserve les vitesses (au lieu d'une ligne droite), jusqu'à 2 s par défaut (réglage en secondes). Les passages estimés sont en pointillés dans les courbes et estompés sur la vidéo et en 3D."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-20",
+      "items": [
+        "Changements de plan : « Détecter les plans » repère les coupures (marques rouges sur la barre de position, plans cliquables, caméra mobile signalée en pointillés). Avant chaque analyse, une plage qui traverse une coupure est refusée et ramenée au plus long plan.",
+        "Cadence de la vidéo mesurée : une fréquence d'analyse supérieure est ramenée à la cadence réelle (au-delà, les images seraient des doublons).",
+        "Reprise au contact : quand un pratiquant disparaît, sa zone est prolongée et une détection ciblée y est relancée ; trou interpolé par défaut porté à 15 images.",
+        "Champ horizontal de la caméra estimé automatiquement après l'analyse (bouton « Estimer ») lorsque la caméra est assez inclinée vers le sol ; sinon la valeur saisie est conservée et la raison affichée."
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-20",
+      "items": [
+        "Analyse d'une vidéo YouTube sur ordinateur (Chrome ou Edge) : bouton « YouTube… », lecture dans le lecteur officiel intégré, capture de la seule zone du lecteur, chaque image analysée puis oubliée.",
+        "Vitesse de lecture réglable pendant l'analyse (×0,25, ×0,5, ×1) pour analyser davantage d'images par seconde de vidéo.",
+        "Seuls les squelettes, l'adresse, l'auteur, l'accord déclaré et les instants analysés sont conservés ; dans la bibliothèque, l'analyse se rouvre avec la vidéo relue depuis YouTube."
+      ]
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-12-20",
+      "items": [
+        "Sur téléphone, les commandes de lecture (image précédente, lecture, image suivante, position, temps, vitesse) restent toujours en haut de l'écran ; les onglets 3D, Courbes et Réglages restent juste en dessous."
+      ]
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-12-20",
+      "items": [
+        "L'application est désormais publiée à l'adresse https://angstik.github.io/aikimov/ (nouveau dépôt de développement aikimov_dev, publication automatique).",
+        "Chemins, manifeste et service worker configurés pour le chemin /aikimov/."
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-20",
+      "items": [
+        "Solveur contraint (prototype) : longueur des os fixe, plus de corps qui se traversent, genoux qui ne plient plus à l'envers, membres inversés gauche/droite redressés. Activé par défaut dans Réglages › Reconstruction, avec son bilan chiffré.",
+        "Modèle segmentaire homme ou femme pour chaque pratiquant (de Leva, 1996) pour le centre de masse.",
+        "Correction : pourcentages du tronc et de la jambe alignés sur les points de repère réellement utilisés (milieu des épaules → milieu des hanches, genou → cheville).",
+        "Écran de démarrage 合氣道.",
+        "Test de validation sur mouvement synthétique (npm test)."
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-20",
+      "items": [
+        "Nouvelle icône : 合 en haut à gauche, 氣 (forme ancienne) en bas à droite, fil à plomb bleu et polygone d'appui rouge en pointillés.",
+        "Icône adaptée aux écrans Android à masque rond."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-20",
+      "items": [
+        "L'application s'appelle désormais Aïkido.",
+        "Bouton de version à côté du titre : vérifie les mises à jour et affiche le journal des changements.",
+        "Menu Réglages : fréquence d'analyse par défaut à 30, 60 ou 120 Hz.",
+        "La fréquence d'analyse est enregistrée avec chaque analyse et affichée dans la bibliothèque.",
+        "Fonctionne hors ligne après une première visite (service worker)."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-29",
+      "items": [
+        "Version mobile avec onglets 3D, Courbes et Réglages.",
+        "Bibliothèque locale des vidéos et de leurs analyses.",
+        "Chargement d'une vidéo par son adresse."
+      ]
+    }
+  ]
+}

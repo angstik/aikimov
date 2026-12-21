@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer — Correction</title>
+<link rel="stylesheet" href="explorer.css">
+<style>
+  .issues { display: flex; gap: 6px; overflow-x: auto; padding: 6px 8px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .scen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .scen .card { padding: 6px; margin: 0; font-size: 11px; }
+  .scen .card.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .scen .mini { height: 70px; border-radius: 6px; overflow: hidden; }
+  .sheet { background: var(--surface); border-top: 1px solid var(--border); padding: 8px; font-size: 12px; }
+  .side { display: grid; grid-template-columns: 1fr 1fr 320px; height: 100%; }
+  .say .chip { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>4. Correction</h1><a href="index.html">← Explorer</a></header>
+  <p class="lead">Vidéo avec fils en haut, 3D juste dessous, <b>commandes au centre</b> entre les deux (image par image,
+    lecture lente) pour ne pas déplacer la main. Les alertes de l'analyse forment une liste qu'on parcourt ; une alerte
+    peut proposer plusieurs <b>scénarios</b> (par exemple : identités inversées à 14,0 s, à 14,3 s, ou pas d'inversion),
+    chacun noté par les contrôles de la technique. On corrige en déplaçant un point, en inversant les rôles à partir
+    d'une image, ou en écrivant une <b>consigne</b>.</p>
+  <div class="variants">
+    <div class="variant">
+      <h2>Téléphone — alertes et scénarios</h2>
+      <div class="phone">
+        <div class="appbar"><span>‹</span><b style="font-size:13px">Ikkyō ura · correction</b><span class="sp"></span><span class="btn">Annuler</span><span class="btn primary">✓</span></div>
+        <div class="issues"><span class="chip warn">⚠ 13,9–15,0 s uke perdu</span><span class="chip warn">⚠ 16,6 s pied de tori</span><span class="chip ok">✓ saisies conformes</span></div>
+        <div class="stage" style="height:215px" id="c1"><span class="annot" style="left:48%;top:22%">uke caché derrière tori</span></div>
+        <div class="transport"><span class="k">⇤</span><span class="k">−1</span><span class="k big">▶</span><span class="k">+1</span><span class="k">⇥</span><span class="t">14,32 s<br>img 108</span></div>
+        <div class="view3d" style="height:190px"><div id="c2" style="position:absolute;inset:0"></div><span class="label">3D · uke estimé (transparent)</span></div>
+        <div class="sheet"><b>3 scénarios pour 13,9–15,0 s</b>
+          <div class="scen" data-group="s" style="margin-top:6px">
+            <div class="card chip on"><div class="mini" id="s1"></div>Pas d'inversion<br><span style="color:var(--ok)">4/4 contrôles</span></div>
+            <div class="card chip"><div class="mini" id="s2"></div>Inversion à 14,0 s<br><span style="color:var(--warn)">2/4</span></div>
+            <div class="card chip"><div class="mini" id="s3"></div>Inversion à 14,3 s<br><span style="color:var(--warn)">2/4</span></div>
+          </div></div>
+        <div class="say"><span class="in">Consigne… ex. « main de tori sur coude de uke »</span><span class="btn">🎤</span></div>
+      </div>
+      <p class="note">Les scénarios sont des variantes complètes de l'analyse sur le passage douteux ; on en touche un pour le voir,
+        ✓ pour le garder. Le micro dicte une consigne.</p>
+    </div>
+
+    <div class="variant">
+      <h2>Téléphone — déplacer un point</h2>
+      <div class="phone">
+        <div class="appbar"><span>‹</span><b style="font-size:13px">Ikkyō ura · correction</b><span class="sp"></span><span class="btn primary">✓</span></div>
+        <div class="toolbar" data-group="t"><span class="btn chip on">✋ Point</span><span class="btn chip">⇄ Rôles ici</span><span class="btn chip">⌖ Saisie</span><span class="btn chip">✎ Consigne</span><span class="btn chip">↶</span></div>
+        <div class="stage" style="height:240px" id="c3">
+          <span class="handle" style="left:59%;top:70%"></span><span class="annot" style="left:44%;top:82%">genou G de tori · glisser</span></div>
+        <div class="transport"><span class="k">⇤</span><span class="k">−1</span><span class="k big">▶</span><span class="k">+1</span><span class="k">⇥</span><span class="t">16,60 s</span></div>
+        <div class="view3d" style="flex:1"><div id="c4" style="position:absolute;inset:0"></div><span class="label">3D · suit la correction</span></div>
+        <div class="sheet">Correction appliquée de <b>16,40</b> à <b>17,20 s</b> (propagée tant que le point n'est pas vu) <span class="btn">Plage…</span></div>
+      </div>
+      <p class="note">Toucher un point le sélectionne (loupe sous le doigt), le glisser le corrige ; la correction est propagée aux
+        images voisines puis le solveur recalcule. « Rôles ici » inverse tori et uke à partir de l'image courante.</p>
+    </div>
+
+    <div class="variant">
+      <h2>Téléphone — consignes</h2>
+      <div class="phone">
+        <div class="appbar"><span>‹</span><b style="font-size:13px">Consignes · 16,0–18,0 s</b><span class="sp"></span></div>
+        <div class="stage" style="height:200px" id="c5"></div>
+        <div class="transport"><span class="k">−1</span><span class="k big">▶</span><span class="k">+1</span><span class="t">16,60 s</span></div>
+        <div class="scroll pad">
+          <div class="card"><b>« uke allongé tête à gauche »</b><div class="small muted">compris : uke · posture allongé face au sol · tête vers la gauche de l'image · de 16,0 à 18,0 s</div><span class="chip ok">appliquée</span></div>
+          <div class="card"><b>« main de tori sur coude de uke »</b><div class="small muted">compris : tori main ? → uke coude ? · contact maintenu</div><div class="row"><span class="chip on">main G → coude D</span><span class="chip">main D → coude D</span></div></div>
+          <div class="card"><b>« main de tori dans main de uke »</b><div class="small muted">compris : contact main–main de 12,4 à 13,0 s</div><span class="chip ok">appliquée</span></div>
+          <p class="small muted">Suggestions : <span class="chip">tori à genoux</span><span class="chip">uke sur le dos</span><span class="chip">pied droit de tori devant</span><span class="chip">saisie croisée</span></p>
+        </div>
+        <div class="say"><span class="in">tori à genoux, genou gauche au sol</span><span class="btn primary">↵</span></div>
+      </div>
+      <p class="note">Chaque consigne est traduite en contrainte (contact, posture, orientation, appui) affichée telle qu'elle a été
+        comprise ; s'il reste une ambiguïté (quelle main ?), l'application propose les choix. Vocabulaire fermé
+        (qui, partie du corps, relation, partie du partenaire, période), sans service en ligne.</p>
+    </div>
+
+    <div class="variant">
+      <h2>Ordinateur — trois zones</h2>
+      <div class="scaled"><div class="desktop">
+        <div class="appbar"><b>Aïkido</b><span class="modes"><span>Bibliothèque</span><span>Restitution</span><span>Analyse</span><span class="on">Correction</span></span><span class="sp"></span><span class="btn">Annuler</span><span class="btn primary">Enregistrer</span></div>
+        <div class="toolbar"><span class="btn">✋ Point</span><span class="btn">⇄ Rôles ici</span><span class="btn">⌖ Saisie</span><span class="btn">↶ Annuler</span><span class="sp"></span></div>
+        <div class="side">
+          <div class="pad"><div class="stage" id="c6" style="height:380px;border-radius:8px"><span class="handle" style="left:55%;top:40%"></span></div></div>
+          <div class="pad" style="padding-left:0"><div class="view3d" style="height:380px;border-radius:8px"><div id="c7" style="position:absolute;inset:0"></div><span class="label">3D</span></div></div>
+          <div class="pad" style="border-left:1px solid var(--border);overflow:auto">
+            <div class="card"><h3>Alertes</h3><span class="chip warn">⚠ 13,9–15,0 s uke perdu</span><br><span class="chip warn">⚠ 16,6 s pied de tori</span><br><span class="chip ok">✓ rôles</span><span class="chip ok">✓ attaque</span><span class="chip ok">✓ ikkyō</span></div>
+            <div class="card"><h3>Scénarios 13,9–15,0 s</h3><div class="row" data-group="d"><span class="chip on">Sans inversion · 4/4</span><span class="chip">14,0 s · 2/4</span><span class="chip">14,3 s · 2/4</span></div></div>
+            <div class="card"><h3>Consignes</h3>« uke allongé tête à gauche » <span class="chip ok">ok</span><br>« main de tori sur coude de uke » <span class="chip">main G ?</span></div>
+          </div>
+        </div>
+        <div class="pad" style="padding-top:0"><div id="ctl"></div>
+          <div class="transport" style="border:0"><span class="k">⇤</span><span class="k">−1</span><span class="k big">▶</span><span class="k">+1</span><span class="k">⇥</span><span class="t">14,32 s</span><span class="muted small">← → image par image · espace lecture · R rôles</span></div></div>
+        <div class="say"><span class="in">Consigne…</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { videoScene, scene3d, timeline } from './explorer.js';
+const $ = (id) => document.getElementById(id);
+videoScene($('c1'), { a: 'stand', b: 'kneel', dashB: true, w: 370, h: 215 });
+scene3d($('c2'), { a: 'stand', b: 'kneel', alphaB: 0.35, w: 370, h: 190 });
+for (const [id, b] of [['s1', 'kneel'], ['s2', 'stand'], ['s3', 'strike']]) scene3d($(id), { a: 'stand', b, w: 120, h: 70 });
+videoScene($('c3'), { a: 'kneel', b: 'prone', w: 370, h: 240 });
+scene3d($('c4'), { a: 'kneel', b: 'prone', w: 370, h: 230 });
+videoScene($('c5'), { a: 'kneel', b: 'prone', w: 370, h: 200 });
+videoScene($('c6'), { a: 'stand', b: 'kneel', dashB: true, w: 420, h: 380 });
+scene3d($('c7'), { a: 'stand', b: 'kneel', alphaB: 0.35, w: 420, h: 380 });
+timeline($('ctl'), { marks: [[0.33, '#d9822b'], [0.77, '#d9822b'], [0.08, '#f2c200'], [0.2, '#f2c200']], cur: 0.39 });
+</script>
+</body>
+</html>

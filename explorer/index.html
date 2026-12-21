@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer — maquettes de l'interface</title>
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+<div class="page">
+  <header><h1>Explorer</h1><a href="../">← Retour à l'application</a></header>
+  <p class="lead">Maquettes non fonctionnelles pour choisir l'organisation de l'application avant de la coder.
+    L'application serait découpée en quatre espaces : la <b>bibliothèque</b> (vidéos et moments analysés),
+    la <b>restitution</b> (on regarde les résultats), l'<b>analyse</b> (on règle et on lance) et la
+    <b>correction</b> (on rectifie image par image). Chaque page montre la version téléphone et la version ordinateur,
+    parfois deux variantes à comparer.</p>
+  <div class="list">
+    <a href="bibliotheque.html"><h2>1. Bibliothèque</h2><p>Une vidéo porte plusieurs moments analysés. Entrée par la vidéo (ses moments sont retrouvés) ou par le moment (la vidéo est facultative, son origine YouTube est affichée). Deux variantes : par vidéo, par moment.</p></a>
+    <a href="restitution.html"><h2>2. Restitution</h2><p>Lecture seule, affichage optimisé : 3D en grand, vidéo en vignette ou côte à côte, frise du déroulé avec saisies, rendu filaire / cylindres / keikogi / hakama.</p></a>
+    <a href="analyse.html"><h2>3. Analyse</h2><p>Paramètres en onglets sur téléphone (Source, Plage, Détection, Reconstruction, Technique), en colonne fixe sur ordinateur à côté de la vidéo et du journal.</p></a>
+    <a href="correction.html"><h2>4. Correction</h2><p>Vidéo avec fils, 3D juste dessous, commandes au centre (image par image). Alertes de l'analyse, scénarios possibles, points déplaçables, inversion des rôles, consignes en phrases (« main de tori sur coude de uke »).</p></a>
+  </div>
+  <p class="lead" style="margin-top:18px">Parcours proposé : ouvrir une vidéo → ses moments s'affichent → « Nouveau moment » mène à l'Analyse →
+    à la fin, l'application ouvre la Correction si des alertes existent, sinon la Restitution. Un moment peut être marqué
+    « corrigé » puis « référence ».</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer — Analyse</title>
+<link rel="stylesheet" href="explorer.css">
+<style>
+  .range { position: relative; height: 40px; background: var(--surface-2); border-radius: 6px; margin: 6px 0; }
+  .range .sel { position: absolute; top: 0; bottom: 0; background: #2a78d633; border: 2px solid var(--accent); border-radius: 6px; }
+  .range .cut { position: absolute; top: 4px; bottom: 4px; width: 2px; background: #d33; }
+  .log { font-family: ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: var(--text-2); }
+  .three { display: grid; grid-template-columns: 300px 1fr 300px; height: 100%; }
+  .three > div { overflow: auto; }
+  .acc { border-bottom: 1px solid var(--border); padding: 8px 10px; font-size: 12px; }
+  .acc b { display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>3. Analyse</h1><a href="index.html">← Explorer</a></header>
+  <p class="lead">Les paramètres sont regroupés en onglets courts (plus de défilement) ; la vidéo reste visible en haut pour
+    choisir la plage. Sur ordinateur, tout est visible d'un coup : paramètres à gauche, vidéo et plage au centre, résultat et
+    journal à droite. Les réglages rarement utiles sont repliés dans « Avancé ».</p>
+  <div class="variants">
+    <div class="variant">
+      <h2>Téléphone — onglets</h2>
+      <div class="phone">
+        <div class="appbar"><span>‹</span><b style="font-size:13px">Nouveau moment</b><span class="sp"></span><span class="btn primary">Analyser</span></div>
+        <div class="stage" style="height:200px" id="a1"></div>
+        <div class="tabs"><span data-show="p1">Plage</span><span class="on" data-show="p2">Technique</span><span data-show="p3">Détection</span><span data-show="p4">3D</span><span data-show="p5">Pratiquants</span></div>
+        <div class="scroll pad">
+          <div data-pane="p1" hidden>
+            <div class="range"><div class="cut" style="left:30%"></div><div class="cut" style="left:71%"></div><div class="sel" style="left:34%;width:30%"></div></div>
+            <div class="grid2"><div class="field">Début<span class="in">12,00 s</span></div><div class="field">Fin<span class="in">18,00 s</span></div></div>
+            <div class="row"><span class="chip">plan 2 · 7,4–17,7 s</span><span class="chip on">plan 3 · 17,7–28,4 s</span></div>
+            <p class="muted small">Coupures en rouge ; la plage ne peut pas les traverser.</p>
+          </div>
+          <div data-pane="p2">
+            <div class="field">Au départ, de gauche à droite<span class="row" data-group="g"><span class="chip">Tori – Uke</span><span class="chip on">Uke – Tori</span></span></div>
+            <div class="grid2"><div class="field">Position<span class="in">Tachi waza ▾</span></div><div class="field">Forme<span class="in">Ura ▾</span></div></div>
+            <div class="field">Attaque<span class="in">Shōmen uchi ▾</span></div>
+            <div class="field">Technique<span class="in">Ikkyō ▾</span></div>
+            <p class="muted small">Sert à nommer les rôles, contrôler les saisies et combler les occultations.</p>
+          </div>
+          <div data-pane="p3" hidden>
+            <div class="grid2"><div class="field">Fréquence<span class="in">25 Hz (cadence vidéo)</span></div><div class="field">Modèle<span class="in">Précis ▾</span></div></div>
+            <div class="field"><span>☑ Reprise des pratiquants perdus au contact</span></div>
+            <div class="field"><span>☑ Vérifier les plans avant l'analyse</span></div>
+            <p class="muted small">Avancé ▸ seuils de confiance</p>
+          </div>
+          <div data-pane="p4" hidden>
+            <div class="grid2"><div class="field">Champ caméra<span class="in">auto (non observable → 66°)</span></div><div class="field">Sol<span class="in">auto ▾</span></div></div>
+            <div class="field"><span>☑ Solveur de contraintes</span></div>
+            <p class="muted small">Avancé ▸ lissage, trou max., tolérance de contact</p>
+          </div>
+          <div data-pane="p5" hidden>
+            <div class="grid2"><div class="field">Tori<span class="in">Homme ▾</span></div><div class="field">Uke<span class="in">Homme ▾</span></div></div>
+          </div>
+        </div>
+        <div class="bottomnav"><span><i>▤</i>Bibliothèque</span><span><i>◉</i>Restitution</span><span class="on"><i>⚙</i>Analyse</span><span><i>✎</i>Correction</span></div>
+      </div>
+      <p class="note">Touchez les onglets. « Analyser » reste toujours en haut ; pendant le calcul, la barre de progression
+        remplace les onglets et un résumé s'affiche à la fin avec « Corriger » ou « Voir ».</p>
+    </div>
+
+    <div class="variant">
+      <h2>Ordinateur — trois colonnes</h2>
+      <div class="scaled"><div class="desktop">
+        <div class="appbar"><b>Aïkido</b><span class="modes"><span>Bibliothèque</span><span>Restitution</span><span class="on">Analyse</span><span>Correction</span></span><span class="sp"></span><span class="btn primary">Analyser 12,0–18,0 s</span></div>
+        <div class="three">
+          <div style="border-right:1px solid var(--border)">
+            <div class="acc"><b>Technique</b><div class="field">Gauche → droite<span class="in">Uke – Tori</span></div><div class="field">Attaque<span class="in">Shōmen uchi</span></div><div class="field">Technique · forme<span class="in">Ikkyō · ura</span></div></div>
+            <div class="acc"><b>Détection</b><div class="grid2"><div class="field">Fréquence<span class="in">25 Hz</span></div><div class="field">Modèle<span class="in">Précis</span></div></div>☑ Reprise au contact</div>
+            <div class="acc"><b>Reconstruction</b><div class="grid2"><div class="field">Champ<span class="in">auto</span></div><div class="field">Sol<span class="in">auto</span></div></div>☑ Solveur</div>
+            <div class="acc"><b>Pratiquants</b> Tori H · Uke H</div>
+            <div class="acc muted">Avancé ▸</div>
+          </div>
+          <div class="pad"><div class="stage" id="a2" style="height:330px;border-radius:8px"></div>
+            <div class="range" style="height:52px"><div class="cut" style="left:30%"></div><div class="cut" style="left:71%"></div><div class="sel" style="left:34%;width:30%"></div></div>
+            <div class="row"><span class="chip">plan 1</span><span class="chip">plan 2</span><span class="chip on">plan 3 · caméra fixe</span><span class="chip">plan 4 · caméra mobile</span></div></div>
+          <div class="pad" style="border-left:1px solid var(--border)">
+            <div class="card"><h3>Dernière analyse</h3>2 personnes sur 53 % des images · uke au sol retrouvé 16/51 · champ non observable<br><span class="chip warn">1 occultation à vérifier</span><div class="row" style="margin-top:6px"><span class="btn primary">Corriger</span><span class="btn">Voir</span></div></div>
+            <div class="card log">12:01 modèle précis chargé<br>12:02 plans vérifiés : aucune coupure<br>12:04 151 images · 25 Hz<br>12:04 reprise : 35/213<br>12:04 champ : non observable (−0,9°)</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { videoScene } from './explorer.js';
+videoScene(document.getElementById('a1'), { w: 370, h: 200 });
+videoScene(document.getElementById('a2'), { w: 600, h: 330 });
+</script>
+</body>
+</html>
